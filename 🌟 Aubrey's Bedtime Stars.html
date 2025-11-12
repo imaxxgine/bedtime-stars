@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Aubrey's Bedtime Stars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .progress-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .progress-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .progress-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .progress-item h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .stars-display {
+            font-size: 2em;
+            margin: 10px 0;
+            color: #764ba2;
+        }
+
+        .current-night {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .current-night h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .tasks-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .task-item.completed {
+            background: linear-gradient(135deg, #a8e6cf 0%, #81c784 100%);
+            border-color: #66bb6a;
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .task-emoji {
+            font-size: 2em;
+        }
+
+        .task-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .task-item.completed .task-name {
+            color: #2e7d32;
+        }
+
+        .star-button {
+            font-size: 2.5em;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .star-button:hover {
+            transform: scale(1.2);
+        }
+
+        .night-total {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 10px;
+        }
+
+        .night-total h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+        }
+
+        .weekly-chart {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .weekly-chart h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .day-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .day-card.current {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, #e3e3ff 0%, #f0e6ff 100%);
+        }
+
+        .day-card.completed {
+            background: linear-gradient(135deg, #a8e6cf 0%, #81c784 100%);
+        }
+
+        .day-label {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .day-stars {
+            font-size: 1.5em;
+            color: #ffd700;
+        }
+
+        .day-count {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .rewards-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .rewards-section h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .reward-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .reward-card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .reward-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reward-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95em;
+        }
+
+        .reward-card li:last-child {
+            border-bottom: none;
+        }
+
+        .reward-unlocked {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+
+        .tips-section {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .tips-section h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .tips-section ul {
+            padding-left: 20px;
+        }
+
+        .tips-section li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .progress-bars {
+                grid-template-columns: 1fr;
+            }
+
+            .days-grid {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            }
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            display: none;
+        }
+
+        .celebration.show {
+            display: block;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .celebration h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .celebration .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Aubrey's Bedtime Stars 🌟</h1>
+        <p class="subtitle">Complete your bedtime routine and earn stars!</p>
+
+        <div class="progress-section">
+            <h2>⭐ Weekly Progress ⭐</h2>
+            <div class="progress-bars">
+                <div class="progress-item">
+                    <h3>🎯 Mid-Week Goal (3 nights)</h3>
+                    <div class="stars-display" id="midWeekStars">0 / 12</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="midWeekProgress" style="width: 0%">0%</div>
+                    </div>
+                    <div id="midWeekStatus"></div>
+                </div>
+                <div class="progress-item">
+                    <h3>🏆 Full Week Goal (7 nights)</h3>
+                    <div class="stars-display" id="fullWeekStars">0 / 30</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="fullWeekProgress" style="width: 0%">0%</div>
+                    </div>
+                    <div id="fullWeekStatus"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="current-night">
+            <h2>🌙 Tonight's Routine (Day <span id="currentDay">1</span>) 🌙</h2>
+            <div class="tasks-grid" id="tasksGrid"></div>
+            <div class="night-total">
+                <h3>Tonight's Stars: <span id="nightStars">0</span> / 7</h3>
+            </div>
+            <div class="controls">
+                <button class="btn btn-success" onclick="completeNight()">✓ Finish Night</button>
+                <button class="btn btn-danger" onclick="resetNight()">↻ Reset Tonight</button>
+                <button class="btn btn-primary" onclick="nextNight()">→ Next Night</button>
+            </div>
+        </div>
+
+        <div class="weekly-chart">
+            <h2>📅 Week at a Glance</h2>
+            <div class="days-grid" id="weeklyGrid"></div>
+            <div class="controls">
+                <button class="btn btn-danger" onclick="resetWeek()">🔄 Start New Week</button>
+            </div>
+        </div>
+
+        <div class="rewards-section">
+            <h2>🎁 Available Rewards 🎁</h2>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <h3>⭐ Mid-Week (12+ stars after 3 nights)</h3>
+                    <ul>
+                        <li>Extra 15 min iPad time</li>
+                        <li>Pick episode to watch together</li>
+                        <li>15 min drawing/coloring together</li>
+                        <li>Look at character pics/videos together</li>
+                        <li>Pick car music for the day</li>
+                        <li>Extra bedtime story</li>
+                        <li>Quick game together (10-15 min)</li>
+                        <li>Build with blocks/Legos together</li>
+                        <li>Make snack together</li>
+                        <li>Look up fun facts together</li>
+                        <li>Play outside 15 min together</li>
+                        <li>Watch funny videos 10 min</li>
+                        <li>Simple science experiment</li>
+                        <li>Silly time (faces, jokes)</li>
+                        <li>Pick tomorrow's breakfast</li>
+                        <li>Decorate something together</li>
+                        <li>Pretend play 15 min together</li>
+                        <li>Be helper for fun task</li>
+                        <li>Small treasure hunt (5 items)</li>
+                    </ul>
+                </div>
+                <div class="reward-card">
+                    <h3>🏆 Full Week (30+ stars after 7 nights)</h3>
+                    <ul>
+                        <li>30+ min special iPad/Minecraft time</li>
+                        <li>Pick movie night AND snack</li>
+                        <li>Make blanket fort together</li>
+                        <li>Parent plays favorite board game</li>
+                        <li>Dollar Tree toy + play 20 min</li>
+                        <li>Special art project together</li>
+                        <li>Look up & draw characters together</li>
+                        <li>Baking/cooking together</li>
+                        <li>Stay up 30 min late on weekend</li>
+                        <li>Outdoor adventure with parent</li>
+                        <li>Special snack + show together</li>
+                        <li>Stickers/tattoos + apply together</li>
+                        <li>New art supplies + create together</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="rewardStatus"></div>
+        </div>
+
+        <div class="tips-section">
+            <h3>📋 Bedtime Tips for Parents</h3>
+            <ul>
+                <li><strong>Start routine:</strong> Set timer and say "It's bedtime! Let's start."</li>
+                <li><strong>Give stars immediately:</strong> Mark on chart right after each step and say "Great job!"</li>
+                <li><strong>Count together:</strong> Review stars at the end of the night</li>
+                <li><strong>Stay consistent:</strong> Use this every night</li>
+                <li><strong>Stay positive:</strong> Focus on stars earned, not missed</li>
+                <li><strong>Celebrate effort:</strong> Even if goals aren't reached</li>
+            </ul>
+            <h3 style="margin-top: 20px;">🛏️ If Aubrey Gets Out of Bed</h3>
+            <ul>
+                <li>She doesn't earn the "stay in bed" star</li>
+                <li>Stay calm and boring: no talking, no eye contact</li>
+                <li>Say only: "It's bedtime. Back to bed."</li>
+                <li>Guide back with hand on shoulder</li>
+                <li>Leave right away - no stories, no tucking in</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="celebration" id="celebration">
+        <div class="emoji">🎉</div>
+        <h2 id="celebrationText"></h2>
+        <p id="celebrationMessage"></p>
+        <button class="btn btn-primary" onclick="closeCelebration()">Awesome!</button>
+    </div>
+
+    <script>
+        const tasks = [
+            { id: 1, emoji: '⏲️', name: 'Start routine within 30 seconds', points: 1 },
+            { id: 2, emoji: '🦷', name: 'Brush teeth', points: 1 },
+            { id: 3, emoji: '🚽', name: 'Use bathroom', points: 1 },
+            { id: 4, emoji: '👕', name: 'Get dressed for bed', points: 1 },
+            { id: 5, emoji: '🛏️', name: 'Get into bed', points: 1 },
+            { id: 6, emoji: '😴', name: 'Stay in bed until morning', points: 1 },
+            { id: 7, emoji: '🏆', name: 'Bonus: Complete routine correctly', points: 1 }
+        ];
+
+        let weekData = JSON.parse(localStorage.getItem('weekData')) || {
+            currentDay: 1,
+            nights: Array(7).fill(null).map(() => ({
+                completed: false,
+                tasks: Array(7).fill(false),
+                stars: 0
+            }))
+        };
+
+        function saveData() {
+            localStorage.setItem('weekData', JSON.stringify(weekData));
+        }
+
+        function renderTasks() {
+            const grid = document.getElementById('tasksGrid');
+            const currentNight = weekData.nights[weekData.currentDay - 1];
+            
+            grid.innerHTML = tasks.map(task => `
+                <div class="task-item ${currentNight.tasks[task.id - 1] ? 'completed' : ''}" 
+                     onclick="toggleTask(${task.id})">
+                    <div class="task-info">
+                        <span class="task-emoji">${task.emoji}</span>
+                        <span class="task-name">${task.name}</span>
+                    </div>
+                    <button class="star-button">
+                        ${currentNight.tasks[task.id - 1] ? '⭐' : '☆'}
+                    </button>
+                </div>
+            `).join('');
+            
+            updateNightStars();
+        }
+
+        function toggleTask(taskId) {
+            const currentNight = weekData.nights[weekData.currentDay - 1];
+            const taskIndex = taskId - 1;
+            currentNight.tasks[taskIndex] = !currentNight.tasks[taskIndex];
+            currentNight.stars = currentNight.tasks.filter(t => t).length;
+            saveData();
+            renderTasks();
+            updateProgress();
+        }
+
+        function updateNightStars() {
+            const currentNight = weekData.nights[weekData.currentDay - 1];
+            document.getElementById('nightStars').textContent = currentNight.stars;
+        }
+
+        function renderWeeklyChart() {
+            const grid = document.getElementById('weeklyGrid');
+            grid.innerHTML = weekData.nights.map((night, index) => `
+                <div class="day-card ${index + 1 === weekData.currentDay ? 'current' : ''} ${night.completed ? 'completed' : ''}">
+                    <div class="day-label">Day ${index + 1}</div>
+                    <div class="day-stars">${'⭐'.repeat(night.stars)}</div>
+                    <div class="day-count">${night.stars} / 7</div>
+                </div>
+            `).join('');
+        }
+
+        function updateProgress() {
+            const totalStars = weekData.nights.reduce((sum, night) => sum + night.stars, 0);
+            const completedNights = weekData.nights.filter(n => n.completed).length;
+            
+            // Mid-week progress (after 3 nights)
+            const midWeekStars = weekData.nights.slice(0, 3).reduce((sum, night) => sum + night.stars, 0);
+            const midWeekPercent = Math.min((midWeekStars / 12) * 100, 100);
+            document.getElementById('midWeekStars').textContent = `${midWeekStars} / 12`;
+            document.getElementById('midWeekProgress').style.width = midWeekPercent + '%';
+            document.getElementById('midWeekProgress').textContent = Math.round(midWeekPercent) + '%';
+            
+            if (completedNights >= 3) {
+                if (midWeekStars >= 12) {
+                    document.getElementById('midWeekStatus').innerHTML = '<div class="reward-unlocked">🎉 Goal Reached! Pick a reward!</div>';
+                } else {
+                    document.getElementById('midWeekStatus').innerHTML = `<p style="margin-top: 10px; color: #666;">Need ${12 - midWeekStars} more stars</p>`;
+                }
+            }
+            
+            // Full week progress
+            const fullWeekPercent = Math.min((totalStars / 30) * 100, 100);
+            document.getElementById('fullWeekStars').textContent = `${totalStars} / 30`;
+            document.getElementById('fullWeekProgress').style.width = fullWeekPercent + '%';
+            document.getElementById('fullWeekProgress').textContent = Math.round(fullWeekPercent) + '%';
+            
+            if (completedNights >= 7) {
+                if (totalStars >= 30) {
+                    document.getElementById('fullWeekStatus').innerHTML = '<div class="reward-unlocked">🎉 Goal Reached! Pick a special prize!</div>';
+                } else {
+                    document.getElementById('fullWeekStatus').innerHTML = `<p style="margin-top: 10px; color: #666;">Need ${30 - totalStars} more stars</p>`;
+                }
+            }
+            
+            // Update reward status
+            let rewardHTML = '';
+            if (completedNights >= 3 && midWeekStars >= 12) {
+                rewardHTML += '<div class="reward-unlocked">🎉 Mid-Week Reward Unlocked!</div>';
+            }
+            if (completedNights >= 7 && totalStars >= 30) {
+                rewardHTML += '<div class="reward-unlocked">🏆 Full Week Reward Unlocked!</div>';
+            }
+            document.getElementById('rewardStatus').innerHTML = rewardHTML;
+            
+            document.getElementById('currentDay').textContent = weekData.currentDay;
+        }
+
+        function completeNight() {
+            const currentNight = weekData.nights[weekData.currentDay - 1];
+            currentNight.completed = true;
+            
+            if (currentNight.stars >= 5) {
+                showCelebration('Great job tonight!', `Aubrey earned ${currentNight.stars} stars! 🌟`);
+            } else {
+                showCelebration('Night complete!', `Aubrey earned ${currentNight.stars} stars. Keep trying!`);
+            }
+            
+            saveData();
+            renderWeeklyChart();
+            updateProgress();
+        }
+
+        function resetNight() {
+            if (confirm('Reset tonight\'s stars?')) {
+                const currentNight = weekData.nights[weekData.currentDay - 1];
+                currentNight.tasks = Array(7).fill(false);
+                currentNight.stars = 0;
+                currentNight.completed = false;
+                saveData();
+                renderTasks();
+                renderWeeklyChart();
+                updateProgress();
+            }
+        }
+
+        function nextNight() {
+            if (weekData.currentDay < 7) {
+                weekData.currentDay++;
+                saveData();
+                renderTasks();
+                renderWeeklyChart();
+                updateProgress();
+            } else {
+                alert('Week is complete! Start a new week to continue.');
+            }
+        }
+
+        function resetWeek() {
+            if (confirm('Start a new week? This will clear all progress.')) {
+                weekData = {
+                    currentDay: 1,
+                    nights: Array(7).fill(null).map(() => ({
+                        completed: false,
+                        tasks: Array(7).fill(false),
+                        stars: 0
+                    }))
+                };
+                saveData();
+                renderTasks();
+                renderWeeklyChart();
+                updateProgress();
+            }
+        }
+
+        function showCelebration(title, message) {
+            document.getElementById('celebrationText').textContent = title;
+            document.getElementById('celebrationMessage').textContent = message;
+            document.getElementById('celebration').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        function closeCelebration() {
+            document.getElementById('celebration').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        // Initialize
+        renderTasks();
+        renderWeeklyChart();
+        updateProgress();
+    </script>
+</body>
+</html>
